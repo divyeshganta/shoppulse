@@ -12,6 +12,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ShopPulse",
+  "description": "Free, browser-local TikTok Shop suspension appeal builder: structured draft, evidence checklists for 6 violation types, and a 30-day deadline clock. Paid Watchdog tier adds account-health monitoring.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free appeal builder, deadline clock, and violation playbooks" },
+  "featureList": [
+    "Appeal draft generator with 6 violation playbooks",
+    "Evidence checklists (E1..En) matched to the violation type",
+    "30-day deadline clock with phase guidance",
+    "Second-appeal / escalation templates",
+    "100% local — nothing is uploaded"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does ShopPulse submit my appeal for me?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. TikTok's Seller Center does not allow third-party submissions. ShopPulse gets you from scared to copy-paste-attach-submit in under 10 minutes, which is where most of the lost time goes." } },
+    { "@type": "Question", "name": "Is the second TikTok Shop appeal worth it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Usually yes. TikTok allows two appeals; the second, with a tightened evidence set, is where a meaningful share of recoveries happen — and it's the window most sellers miss." } },
+    { "@type": "Question", "name": "How long can TikTok Shop hold my funds?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Review-related holds can run 45 to 365 days. The fund-hold playbook's move is to ask TikTok in writing for the specific release criteria, then meet them precisely instead of waiting vaguely." } },
+    { "@type": "Question", "name": "Does ShopPulse guarantee my account comes back?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, and neither should anyone else. The platform owns its rules; ShopPulse owns your preparation — structure, evidence discipline, and an accurate deadline clock." } },
+    { "@type": "Question", "name": "What happens to the text I paste into the free tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nothing. The free tool runs entirely in your browser; your notice, store name, and seller ID never reach any server." } }
+  ]
+}
+</script>
 <style>
 /*
 ShopPulse — design plan
@@ -112,6 +148,7 @@ nav {
 
 /* ---------- section furniture ---------- */
 section.block { padding-block: 72px; border-top: 1px dashed var(--line); }
+section.block[id] { scroll-margin-top: 64px; }
 .kicker {
   font-family: var(--font-mono); font-size: 11px; font-weight: 600;
   letter-spacing: 0.18em; text-transform: uppercase; color: var(--signal);
@@ -656,7 +693,7 @@ footer .mono { font-family: var(--font-mono); font-size: 11px; color: var(--fain
     <div class="wait">
       <div>
         <h3>Watchdog launch list</h3>
-        <p>When the monitoring tier goes live, you get the founding price and your onboarding slot. One email at launch, one at onboarding. That's it.</p>
+        <p>When the monitoring tier ships, this list goes first — at the founding price. Until our inbox exists, this form remembers your spot on this device. The free tool above needs no signup at all.</p>
       </div>
       <form class="wform" id="wform">
         <div class="wrow">
@@ -875,8 +912,8 @@ function renderCount() {
     "<div><b>Day 30:</b> " + dl + " — escalation routes narrow. Fund holds may run to 45–365 days.</div>";
   try { localStorage.setItem("sp_date", JSON.stringify({ date: v })); } catch (e) {}
 }
-heroDate.addEventListener("change", () => { fDate.value = heroDate.value; renderCount(); });
-fDate.addEventListener("change", () => { heroDate.value = fDate.value; renderCount(); });
+heroDate.addEventListener("change", () => { fDate.value = heroDate.value; renderCount(); if (built) buildAppeal(); });
+fDate.addEventListener("change", () => { heroDate.value = fDate.value; renderCount(); if (built) buildAppeal(); });
 $("hero-calc").addEventListener("click", () => { heroDate.focus(); if (heroDate.value) renderCount(); });
 try {
   const saved = JSON.parse(localStorage.getItem("sp_date") || "null");
@@ -912,6 +949,7 @@ cardsEl.addEventListener("click", (e) => {
 
 /* ================= appeal builder ================= */
 let isSample = false;
+let built = false;
 let lastChecks = "";
 
 function sampleDraft() {
@@ -960,6 +998,7 @@ function buildAppeal() {
   body.innerHTML = markFills(draft);
   $("out-checks").textContent = "EVIDENCE CHECKLIST — collect before you submit\n" + lastChecks;
   updateSampleTag();
+  built = true;
 }
 function updateSampleTag() {
   const t = $("sample-tag"), s = $("draft-state");
@@ -974,8 +1013,13 @@ $("clear-sample").addEventListener("click", () => {
   buildAppeal();
 });
 ["f-reason", "f-store", "f-sellerid", "f-caseref", "f-notice"].forEach((id) => {
-  $(id).addEventListener("change", () => { if (isSample) { isSample = false; updateSampleTag(); } });
-  $(id).addEventListener("input", () => { if (isSample) { isSample = false; updateSampleTag(); } });
+  $(id).addEventListener("change", () => {
+    if (isSample) { isSample = false; updateSampleTag(); }
+    if (built) buildAppeal();
+  });
+  $(id).addEventListener("input", () => {
+    if (isSample) { isSample = false; updateSampleTag(); }
+  });
 });
 function copyText(text, btn) {
   const done = () => { const t = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => { btn.textContent = t; }, 1400); };
@@ -998,7 +1042,7 @@ try {
   const saved = JSON.parse(localStorage.getItem("sp_wait") || "null");
   if (saved) {
     $("wform").style.display = "none";
-    $("w-status").innerHTML = '<span class="wok">✓ You\'re on the list (' + saved.email + "). We'll email you once Watchdog is live — that's the whole email plan.</span>";
+    $("w-status").innerHTML = '<span class="wok">✓ Spot saved on this device (' + saved.email.replace(/</g, "") + "). " + (saved.sit ? "Situation: " + saved.sit.replace(/</g, "") + ". " : "") + "When Watchdog ships and we have a real inbox, you'll hear from us first — until then, re-enter here on any device to re-save.</span>";
   }
 } catch (e) {}
 $("wform").addEventListener("submit", (e) => {
@@ -1007,7 +1051,7 @@ $("wform").addEventListener("submit", (e) => {
   if (!email) return;
   try { localStorage.setItem("sp_wait", JSON.stringify({ email: email, sit: $("w-sit").value, at: new Date().toISOString() })); } catch (er) {}
   $("wform").style.display = "none";
-  $("w-status").innerHTML = '<span class="wok">✓ Spot saved for ' + email.replace(/</g, "") + " — we'll email you at launch. Stored on this device; tell us your work email once it's set up so we can reach you.</span>";
+  $("w-status").innerHTML = '<span class="wok">✓ Spot saved on this device (' + email.replace(/</g, "&lt;") + ') — remembered for when Watchdog ships. This page is 100% local: no data was sent anywhere.</span>';
 });
 
 /* ================= boot: working first view ================= */

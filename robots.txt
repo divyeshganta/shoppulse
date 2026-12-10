@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://divyeshganta.github.io/shoppulse/sitemap.xml
