@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://divyeshganta.github.io/shoppulse/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-appeal-guide.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-appeal-deadline.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-second-appeal.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-funds-held.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-restricted-item.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-ip-complaint.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-counterfeit.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-ovl.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-out-of-stock.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-appeal-letter.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-violation-points.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://divyeshganta.github.io/shoppulse/guides/tiktok-shop-new-seller-prevention.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
 </urlset>

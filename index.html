@@ -305,6 +305,8 @@ pre .empty-note { color: var(--faint); }
   padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px;
   transition: border-color .15s;
 }
+a.card { color: inherit; text-decoration: none; }
+a.card:hover .load, a.card:hover h3 { color: var(--signal); }
 .card:hover { border-color: var(--line); }
 .card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card .sev {
@@ -435,6 +437,7 @@ footer .mono { font-family: var(--font-mono); font-size: 11px; color: var(--fain
       <a href="#tool">Appeal tool</a>
       <a href="#scenarios">Violation types</a>
       <a href="#timeline">The 30-day clock</a>
+      <a href="#guides">Guides</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -613,6 +616,42 @@ footer .mono { font-family: var(--font-mono); font-size: 11px; color: var(--fain
       </div>
     </div>
     <p class="fineprint" style="margin-top:16px">Nobody can guarantee reinstatement — the platform owns the rules. Anyone who promises otherwise is selling hope, not a tool. ShopPulse sells structure, evidence discipline, and time.</p>
+  </div>
+</section>
+
+<!-- ================= GUIDES ================= -->
+<section class="block" id="guides">
+  <div class="wrap">
+    <p class="kicker">Guides</p>
+    <h2>Read the specific one that matches your notice</h2>
+    <p class="lede">Twelve playbooks, each written for the exact thing a suspended seller Googles in panic. Each one links back to the tool that drafts the appeal for you.</p>
+    <div class="cards" id="guide-grid">
+      <a class="card" href="guides/tiktok-shop-appeal-guide.html">
+        <div class="top"><h3>The full appeal walkthrough</h3></div>
+        <p>What happens on day 0, the 30-day window, your two appeals, and the evidence that unblocks reviews.</p>
+      </a>
+      <a class="card" href="guides/tiktok-shop-appeal-deadline.html">
+        <div class="top"><h3>The 30-day clock, explained</h3></div>
+        <p>When it starts, what ends at day 30, and why fund holds run on a different, much longer timeline.</p>
+      </a>
+      <a class="card" href="guides/tiktok-shop-second-appeal.html">
+        <div class="top"><h3>First appeal denied?</h3></div>
+        <p>What the second appeal is, what makes it win when the first lost, and what to do if both are gone.</p>
+      </a>
+      <a class="card" href="guides/tiktok-shop-funds-held.html">
+        <div class="top"><h3>Funds held 45–365 days</h3></div>
+        <p>Why payouts freeze, the range in plain English, and the one move that beats just waiting.</p>
+      </a>
+      <a class="card" href="guides/tiktok-shop-appeal-letter.html">
+        <div class="top"><h3>The appeal letter format</h3></div>
+        <p>Reference, notice verbatim, numbered facts, E1–En, one request — the anatomy reviewers actually read.</p>
+      </a>
+      <a class="card" href="guides/tiktok-shop-new-seller-prevention.html">
+        <div class="top"><h3>Your first 30 days, no suspension</h3></div>
+        <p>Sourcing discipline, category checks, shipping buffers — the habits that keep you off the radar.</p>
+      </a>
+    </div>
+    <p style="margin-top:16px"><a class="btn ghost sm" href="guides/index.html">Browse all 12 guides →</a></p>
   </div>
 </section>
 
