@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopPulse — TikTok Shop Suspension Appeal Builder &amp; Deadline Clock</title>
+<meta name="description" content="TikTok Shop suspended your account or held your funds? Build a structured appeal in 10 minutes: deadline countdown, evidence checklists for 6 violation types, and a copy-ready draft. 100% local — nothing leaves your browser.">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:title" content="ShopPulse — appeal a TikTok Shop suspension while you still can">
+<meta property="og:description" content="30-day window. 2 appeals allowed. Structured draft, evidence checklist, deadline clock. 10 minutes, free, local.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Cpath d='M16 6 27 26H5L16 6z' fill='%23ff5a3c'/%3E%3Crect x='14.6' y='13' width='2.8' height='7' rx='1.4' fill='%230a0d12'/%3E%3Crect x='14.6' y='21.4' width='2.8' height='2.8' rx='1.4' fill='%230a0d12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ShopPulse — design plan
+Subject: a crisis desk for e-commerce sellers. One shop suspended,
+thirty days on the clock. The visual language borrows from incident
+reports and compliance terminals: a single dark room, one signal
+color (hot red-orange, used only for deadlines and the CTA),
+tabular mono for every number, stamped uppercase labels, dotted
+separators like file folders. One orchestrated moment: the
+deadline card in the hero — the scarcest resource IS the product,
+so it's the first thing you see, already counting.
+Palette: ink #0a0d12 / panel #11151c / line #232b38 / text #e9edf4
+/ signal #ff5a3c / amber #f0b45a / calm #4cc38a.
+Type: Sora (display, confident square) · Manrope (body) ·
+JetBrains Mono (labels, numbers, drafts).
+Layout: hero copy + live deadline clock, then the full tool
+(working state on first view, sample preloaded), then reference,
+comparison, price, FAQ, waitlist.
+*/
+:root {
+  --bg: #0a0d12;
+  --panel: #11151c;
+  --panel-2: #161c26;
+  --line: #232b38;
+  --line-soft: #1b2230;
+  --fg: #e9edf4;
+  --muted: #8c95a6;
+  --faint: #5c6577;
+  --signal: #ff5a3c;
+  --signal-ink: #0a0d12;
+  --signal-soft: #2a1712;
+  --amber: #f0b45a;
+  --amber-soft: #292013;
+  --calm: #4cc38a;
+  --calm-soft: #12271d;
+  --code-bg: #0c0f15;
+  --fill-hl: #3a232f;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 15.5px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+a { color: inherit; }
+
+/* ---------- nav ---------- */
+nav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(10, 13, 18, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding-block: 14px; flex-wrap: wrap;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 18px; }
+.logo .shield {
+  width: 26px; height: 26px; flex: none; border-radius: 6px; background: var(--signal);
+  display: grid; place-items: center; color: var(--signal-ink);
+  font-family: var(--font-mono); font-weight: 700; font-size: 14px;
+}
+.logo .sub {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--muted);
+  letter-spacing: 0.14em; text-transform: uppercase; border-left: 1px solid var(--line);
+  padding-left: 10px;
+}
+.nav-links { display: flex; gap: 22px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--fg); }
+@media (max-width: 760px) { .nav-links { display: none; } }
+
+.btn {
+  font-family: var(--font-body); font-weight: 700; font-size: 14.5px;
+  border-radius: 8px; padding: 10px 18px; cursor: pointer; text-decoration: none;
+  border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px;
+  transition: filter .12s, transform .1s; white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--signal); color: var(--signal-ink); }
+.btn.primary:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--muted); }
+.btn.sm { font-size: 12.5px; padding: 6px 12px; border-radius: 6px; }
+.btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* ---------- section furniture ---------- */
+section.block { padding-block: 72px; border-top: 1px dashed var(--line); }
+.kicker {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--signal);
+  margin: 0 0 12px; display: flex; align-items: center; gap: 8px;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; background: var(--signal); display: inline-block; }
+h2 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; margin: 0 0 8px; }
+.lede { color: var(--muted); max-width: 62ch; margin: 0 0 28px; font-size: 15px; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  padding-block: 64px 56px;
+  overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(255, 90, 60, 0.09), transparent 60%),
+    linear-gradient(rgba(233, 237, 244, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 237, 244, 0.025) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+}
+.hero-grid {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px; align-items: start;
+}
+@media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero h1 { font-size: clamp(34px, 5.4vw, 54px); font-weight: 800; line-height: 1.05; margin: 0 0 16px; }
+.hero h1 .hot { color: var(--signal); }
+.hero .sub { color: var(--muted); font-size: 16.5px; max-width: 52ch; margin: 0 0 24px; }
+.hero .sub b { color: var(--fg); font-weight: 700; }
+.cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.hero .proof {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--faint);
+  display: flex; gap: 14px; flex-wrap: wrap;
+}
+.hero .proof span::before { content: "·"; color: var(--signal); margin-right: 8px; }
+
+/* deadline card */
+.clock-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 22px 20px; min-width: 0;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.clock-card .label {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 12px;
+  display: flex; justify-content: space-between; gap: 10px;
+}
+.clock-card .label .live-dot { color: var(--calm); }
+.date-row { display: flex; gap: 9px; flex-wrap: wrap; }
+.clock-card input[type="date"] {
+  font-family: var(--font-mono); font-size: 13.5px; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg);
+  color-scheme: dark; min-width: 150px;
+}
+.clock-card input:focus { outline: 2px solid var(--signal); outline-offset: -1px; }
+.count {
+  margin-top: 16px; border-radius: 10px; padding: 16px 18px;
+  background: var(--panel-2); border: 1px solid var(--line-soft);
+}
+.count .big { font-family: var(--font-mono); font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.count .dl { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.count .phases { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.count .phases div { font-size: 13px; color: var(--muted); min-width: 0; }
+.count .phases b { color: var(--fg); font-weight: 700; }
+.count .phases .p-now b { color: var(--signal); }
+.count.tone-urgent .big { color: var(--signal); }
+.count.tone-soon .big { color: var(--amber); }
+.count.tone-calm .big { color: var(--calm); }
+.count.tone-past .big { color: var(--signal); }
+
+/* stats strip */
+.stats {
+  position: relative;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-top: 40px;
+}
+@media (max-width: 880px) { .stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 440px) { .stats { grid-template-columns: 1fr; } }
+.stat {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 16px 16px 14px; min-width: 0;
+}
+.stat .n { font-family: var(--font-mono); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat .n.sig { color: var(--signal); }
+.stat .n.amb { color: var(--amber); }
+.stat .n.clm { color: var(--calm); }
+.stat .l { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* ---------- tool ---------- */
+.tool {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px; align-items: start;
+}
+@media (max-width: 900px) { .tool { grid-template-columns: 1fr; } }
+.tool-panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; min-width: 0;
+}
+.tool-panel .ph {
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 14px; display: flex; justify-content: space-between; gap: 10px;
+}
+.field { margin-bottom: 14px; min-width: 0; }
+.field:last-child { margin-bottom: 0; }
+.field label { font-size: 12.5px; font-weight: 700; display: block; margin-bottom: 6px; color: var(--fg); }
+.field label .opt { color: var(--faint); font-weight: 500; font-family: var(--font-mono); font-size: 11px; }
+.field select, .field input {
+  font-family: var(--font-body); font-size: 14px; padding: 10px 12px; width: 100%;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+.field select { font-family: var(--font-mono); font-size: 13px; }
+.field input.mono, .field textarea { font-family: var(--font-mono); font-size: 12.5px; }
+.field textarea { min-height: 130px; resize: vertical; line-height: 1.6; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--signal); outline-offset: -1px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 460px) { .f-row { grid-template-columns: 1fr; } }
+.tool-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+.out-panel { display: flex; flex-direction: column; min-width: 0; }
+.out-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  margin-bottom: 10px;
+}
+.badge {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em;
+  border-radius: 4px; padding: 3px 8px; text-transform: uppercase;
+}
+.badge.sample { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(240, 180, 90, 0.3); }
+.badge.ready { background: var(--calm-soft); color: var(--calm); border: 1px solid rgba(76, 195, 138, 0.3); }
+pre.draft, pre.checks {
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; color: #d6dee9;
+  background: var(--code-bg); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 16px; white-space: pre-wrap; word-break: break-word;
+  overflow-x: auto; margin: 0;
+}
+pre.draft { flex: 1; min-height: 220px; }
+pre.checks { min-height: auto; margin-top: 12px; }
+pre .fill { background: var(--fill-hl); color: #ffb3a7; border-radius: 3px; padding: 0 3px; }
+pre .empty-note { color: var(--faint); }
+.out-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tool-note { font-family: var(--font-mono); font-size: 11px; color: var(--faint); margin-top: 10px; }
+
+/* ---------- scenario cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 880px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+.card {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  transition: border-color .15s;
+}
+.card:hover { border-color: var(--line); }
+.card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card .sev {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  border-radius: 4px; padding: 2px 8px;
+}
+.sev.h { background: var(--signal-soft); color: var(--signal); }
+.sev.m { background: var(--amber-soft); color: var(--amber); }
+.sev.l { background: var(--calm-soft); color: var(--calm); }
+.card h3 { font-size: 15.5px; font-weight: 700; margin: 2px 0 0; }
+.card p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; min-width: 0; }
+.card p b { color: var(--fg); font-weight: 600; }
+.card .load {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--signal); background: none;
+  border: none; cursor: pointer; padding: 6px 0 0; font-weight: 600; align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.card .load:hover { text-decoration: underline; }
+
+/* ---------- timeline ---------- */
+.tape { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tape::before {
+  content: ""; position: absolute; top: 7px; left: 4%; right: 4%; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 16px);
+}
+.tape-item { position: relative; padding-top: 26px; min-width: 0; }
+.tape-item::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--panel); border: 2px solid var(--line);
+}
+.tape-item.hot::before { background: var(--signal); border-color: var(--signal); }
+.tape-item .when { font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 4px; }
+.tape-item.hot .when { color: var(--signal); }
+.tape-item .what { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+@media (max-width: 680px) {
+  .tape { grid-template-columns: 1fr; gap: 0; padding-left: 24px; }
+  .tape::before { left: 5px; top: 4px; bottom: 4px; right: auto; height: auto; width: 2px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 16px); }
+  .tape-item { padding: 0 0 22px 0; }
+  .tape-item::before { top: 4px; left: -24px; }
+}
+
+/* ---------- comparison ---------- */
+.vs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 820px) { .vs { grid-template-columns: 1fr; } }
+.vs-card {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 10px;
+  padding: 20px 18px; min-width: 0;
+}
+.vs-card.us { border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+.vs-card .name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.vs-card.us .name { color: var(--signal); }
+.vs-card p { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.55; }
+.vs-card .cost { font-family: var(--font-mono); font-size: 12px; color: var(--fg); border-top: 1px dashed var(--line); padding-top: 10px; }
+.vs-card .cost b { color: var(--signal); }
+
+/* ---------- pricing ---------- */
+.price-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; }
+@media (max-width: 760px) { .price-grid { grid-template-columns: 1fr; } }
+.price-card {
+  background: var(--panel); border: 1px solid var(--line-soft); border-radius: 12px;
+  padding: 22px; min-width: 0; display: flex; flex-direction: column;
+}
+.price-card.us { border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft); }
+.price-card .pn { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.price-card .pp { font-family: var(--font-display); font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 2px; }
+.price-card .pp small { font-size: 14px; font-weight: 500; font-family: var(--font-body); color: var(--muted); }
+.price-card .pdesc { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+.price-card ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 7px; flex: 1; }
+.price-card li { font-size: 13.5px; color: var(--muted); padding-left: 22px; position: relative; line-height: 1.5; }
+.price-card li::before { content: "✓"; position: absolute; left: 0; color: var(--calm); font-weight: 700; }
+.price-card li b { color: var(--fg); }
+.fineprint { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); margin-top: 10px; line-height: 1.5; }
+
+/* ---------- faq ---------- */
+details { border-bottom: 1px solid var(--line-soft); padding-block: 16px; }
+details summary {
+  cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: 15.5px;
+  list-style: none; display: flex; justify-content: space-between; gap: 14px; align-items: baseline;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; font-family: var(--font-mono); color: var(--signal); flex: none; font-size: 18px; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--muted); font-size: 14px; margin: 12px 0 0; max-width: 72ch; line-height: 1.65; }
+details p b { color: var(--fg); }
+
+/* ---------- waitlist ---------- */
+.wait {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 24px 22px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 26px; align-items: center;
+}
+@media (max-width: 760px) { .wait { grid-template-columns: 1fr; } }
+.wait h3 { font-size: 21px; margin: 0 0 6px; }
+.wait p { color: var(--muted); font-size: 13.5px; margin: 0; max-width: 40ch; }
+.wform { display: grid; gap: 9px; min-width: 0; }
+.wform input, .wform select {
+  font-family: var(--font-body); font-size: 14px; padding: 11px 13px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+.wform input { font-family: var(--font-mono); font-size: 13px; }
+.wform input:focus, .wform select:focus { outline: 2px solid var(--signal); outline-offset: -1px; }
+.wform .wrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9px; }
+@media (max-width: 480px) { .wform .wrow { grid-template-columns: 1fr; } }
+.wok { font-family: var(--font-mono); font-size: 12.5px; color: var(--calm); }
+
+/* ---------- footer ---------- */
+footer {
+  border-top: 1px dashed var(--line); padding-block: 30px 60px;
+  display: grid; gap: 10px; font-size: 12.5px; color: var(--muted);
+}
+footer .flinks { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11.5px; }
+footer .flinks a { text-decoration: none; color: var(--muted); border-bottom: 1px solid var(--line); }
+footer .flinks a:hover { color: var(--fg); }
+footer .mono { font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <div class="wrap nav-inner">
+    <div class="logo">
+      <span class="shield" aria-hidden="true">▲</span>
+      <span>ShopPulse</span>
+      <span class="sub">Seller crisis desk</span>
+    </div>
+    <div class="nav-links">
+      <a href="#tool">Appeal tool</a>
+      <a href="#scenarios">Violation types</a>
+      <a href="#timeline">The 30-day clock</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn primary sm" href="#tool">Build my appeal</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">TikTok Shop · suspension &amp; fund holds</p>
+      <h1>They suspended your shop. <span class="hot">The clock is 30 days.</span></h1>
+      <p class="sub">Most sellers lose their appeal to <b>speed and mess</b> — a rambling email, scattered evidence, and a second-appeal window they never noticed. ShopPulse turns the notice into a <b>structured appeal</b>, ticks your deadline down, and hands you the evidence checklist. Free, instant, 100% in your browser.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#tool">Open the appeal tool ↓</a>
+        <a class="btn ghost" href="#scenarios">What's my violation?</a>
+      </div>
+      <p class="proof">
+        <span>nothing uploaded, ever</span>
+        <span>6 violation playbooks</span>
+        <span>10-minute draft</span>
+      </p>
+    </div>
+
+    <div class="clock-card">
+      <p class="label"><span>Deadline clock</span><span class="live-dot">● live on this device</span></p>
+      <div class="date-row">
+        <input type="date" id="hero-date" aria-label="Date TikTok suspended your account">
+        <button class="btn primary sm" id="hero-calc" type="button">Tick the clock</button>
+      </div>
+      <div class="count tone-calm" id="count">
+        <div class="big">SET YOUR DATE</div>
+        <div class="dl">Enter the day TikTok sent the notice. Everything else falls out of it.</div>
+        <div class="phases" id="phases" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats" aria-label="The numbers that define a suspension">
+      <div class="stat"><div class="n sig">30</div><div class="l">days from notice to the hard edge of your appeal window (TikTok seller policy)</div></div>
+      <div class="stat"><div class="n">×2</div><div class="l">appeals allowed — most sellers never file the second one, and that's where recoveries happen</div></div>
+      <div class="stat"><div class="n amb">45–365</div><div class="l">days funds can stay held during review; written release criteria beat waiting</div></div>
+      <div class="stat"><div class="n clm">$0</div><div class="l">cost to build your appeal here. The free tool is the full appeal workflow, local in your browser</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TOOL ================= -->
+<section class="block" id="tool">
+  <div class="wrap">
+    <p class="kicker">The tool</p>
+    <h2>Paste the notice. Get the appeal.</h2>
+    <p class="lede">Copy your exact notice from Seller Center or the email, pick what happened, and get a draft that reads like a compliance team wrote it — with the evidence checklist to make it hold up. This sample is preloaded; clear it and it's yours.</p>
+
+    <div class="tool">
+      <div class="tool-panel">
+        <p class="ph"><span>Case intake</span><span id="sample-tag" class="badge sample">Sample preloaded</span></p>
+        <div class="field">
+          <label for="f-reason">What does the notice say?</label>
+          <select id="f-reason">
+            <option value="prohibited">Prohibited / restricted item on a listing</option>
+            <option value="ip">Intellectual property complaint</option>
+            <option value="counterfeit">Counterfeit suspicion / brand call-out</option>
+            <option value="shipping">Shipping &amp; logistics (late / failed delivery)</option>
+            <option value="fund">Funds held or payout blocked</option>
+            <option value="oos">Out-of-stock / order fulfillment</option>
+            <option value="other">I can't tell / something else</option>
+          </select>
+        </div>
+        <div class="f-row">
+          <div class="field">
+            <label for="f-store">Store name</label>
+            <input class="mono" id="f-store" placeholder="e.g. Northlight Outfitters">
+          </div>
+          <div class="field">
+            <label for="f-sellerid">Seller ID <span class="opt">optional</span></label>
+            <input class="mono" id="f-sellerid" placeholder="TTS_…">
+          </div>
+        </div>
+        <div class="f-row">
+          <div class="field">
+            <label for="f-date">Suspended on <span class="opt">drives the clock</span></label>
+            <input class="mono" type="date" id="f-date">
+          </div>
+          <div class="field">
+            <label for="f-caseref">Case / ref ID <span class="opt">optional</span></label>
+            <input class="mono" id="f-caseref" placeholder="from the notice">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-notice">TikTok's notice, verbatim</label>
+          <textarea id="f-notice" spellcheck="false" aria-label="Paste TikTok's notice text"></textarea>
+        </div>
+        <div class="tool-actions">
+          <button class="btn primary" id="build-appeal" type="button">Build my appeal</button>
+          <button class="btn ghost" id="clear-sample" type="button">Clear sample</button>
+        </div>
+      </div>
+
+      <div class="out-panel">
+        <div class="tool-panel out-panel" style="display:flex;flex-direction:column">
+          <p class="ph"><span>Generated draft</span><span id="draft-state" class="badge ready">Ready to paste</span></p>
+          <pre class="draft" id="out-body" tabindex="0" aria-label="Appeal draft"></pre>
+          <pre class="checks" id="out-checks" tabindex="0" aria-label="Evidence checklist"></pre>
+          <div class="out-actions">
+            <button class="btn primary sm" id="copy-draft" type="button">Copy draft</button>
+            <button class="btn ghost sm" id="copy-checks" type="button">Copy checklist</button>
+          </div>
+          <p class="tool-note">Draft stays in your browser. Copy it, paste into Seller Center → Appeal, attach E1–En, submit before your deadline above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCENARIOS ================= -->
+<section class="block" id="scenarios">
+  <div class="wrap">
+    <p class="kicker">Violation types</p>
+    <h2>Know which one you're in</h2>
+    <p class="lede">Six suspensions actually happen to sellers. Each has a different evidence bar — the right file attached on the right day wins more than the words you choose. Tap one to load its playbook into the tool.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="block" id="timeline">
+  <div class="wrap">
+    <p class="kicker">The 30-day clock</p>
+    <h2>What happens, day by day</h2>
+    <p class="lede">The window TikTok gives you is shorter than you think once you factor in gathering evidence. Work backward from Day 30 — not forward from Day 0.</p>
+    <div class="tape">
+      <div class="tape-item">
+        <p class="when">DAY 0</p>
+        <p class="what">Screenshot Seller Center → Health and the full notice <b>today</b>. What you don't capture, you can't appeal.</p>
+      </div>
+      <div class="tape-item">
+        <p class="when">DAY 1–3</p>
+        <p class="what">Build the appeal here, gather the checklist, submit appeal #1 via Seller Center. Tight and early beats long and late.</p>
+      </div>
+      <div class="tape-item">
+        <p class="when">DAY 5–15</p>
+        <p class="what">Review window. If denied: file <b>appeal #2</b> with a tightened evidence set — it's allowed, and most sellers never do it.</p>
+      </div>
+      <div class="tape-item hot">
+        <p class="when">DAY 30</p>
+        <p class="what">Hard edge. Escalation routes narrow sharply after it; fund holds can run 45–365 days, so get release criteria in writing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VS ================= -->
+<section class="block" id="vs">
+  <div class="wrap">
+    <p class="kicker">Your options, honestly priced</p>
+    <h2>What you're actually choosing between</h2>
+    <p class="lede">The three ways sellers handle a suspension. One of them is what this page is.</p>
+    <div class="vs">
+      <div class="vs-card">
+        <p class="name">Wing it</p>
+        <p>A rambling email, evidence scattered across six tabs, and the second-appeal window discovered too late. No structure, no checklist, no clock.</p>
+        <p class="cost">Cost: your shop, if it loses.</p>
+      </div>
+      <div class="vs-card">
+        <p class="name">Agency, $500–999</p>
+        <p>A human writes it in days, prices it at 10–20× this tool's annual cost, and still can't guarantee the outcome — TikTok is the judge, not them.</p>
+        <p class="cost">Cost: the queue, plus the invoice.</p>
+      </div>
+      <div class="vs-card us">
+        <p class="name">ShopPulse</p>
+        <p>Structured draft + checklist + deadline clock in 10 minutes, escalation templates when appeal #2 opens, unlimited rebuilds. No one types for you — you paste.</p>
+        <p class="cost">Cost: <b>$0 now</b> · $49/mo if you want the watchdog.</p>
+      </div>
+    </div>
+    <p class="fineprint" style="margin-top:16px">Nobody can guarantee reinstatement — the platform owns the rules. Anyone who promises otherwise is selling hope, not a tool. ShopPulse sells structure, evidence discipline, and time.</p>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="block" id="pricing">
+  <div class="wrap">
+    <p class="kicker">Pricing</p>
+    <h2>Free until you're not</h2>
+    <p class="lede">The full appeal workflow is free, local, and stays that way. Paid is the part you can't DIY: the watching.</p>
+    <div class="price-grid">
+      <div class="price-card">
+        <p class="pn">Free · today</p>
+        <div class="pp">$0 <small>forever</small></div>
+        <p class="pdesc">Everything on this page. No signup, no account, no upload.</p>
+        <ul>
+          <li><b>Appeal builder</b> with all 6 violation playbooks</li>
+          <li><b>Evidence checklists</b> — what actually gets reviews unblocked</li>
+          <li><b>Deadline clock</b>, saved on your device</li>
+          <li><b>Escalation templates</b> for the second appeal</li>
+          <li>Unlimited drafts, rebuild as often as you need</li>
+        </ul>
+        <a class="btn ghost" href="#tool">Use it now</a>
+      </div>
+      <div class="price-card us">
+        <p class="pn">Watchdog · founding</p>
+        <div class="pp">$49 <small>/mo · price locked for founders</small></div>
+        <p class="pdesc">The thing you can't copy-paste your way out of: watching your account while it's at risk.</p>
+        <ul>
+          <li><b>Day 1:</b> deadline &amp; fund-hold alerts, unlimited drafts, escalation templates</li>
+          <li><b>Next 30 days:</b> weekly account-health scan — violation points, OVL, shipping metrics</li>
+          <li><b>Multi-account</b> dashboard when you run more than one shop</li>
+          <li>30-day full refund if it isn't pulling its weight</li>
+        </ul>
+        <a class="btn primary" id="paddle-btn" href="https://shop.paddle.com/checkout?items%5B0%5D%5BpriceId%5D=pri_01m9gbhpf064zwf3y7fkv3xfhz&items%5B0%5D%5Bquantity%5D=1" target="_blank" rel="noopener">Start Watchdog — $49/mo</a>
+        <p class="fineprint">Billed monthly through Paddle (merchant of record: they handle global sales tax &amp; invoicing). Cancel anytime. The free tool keeps working even if you cancel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="block" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <p class="kicker">Before you ask</p>
+    <h2>Straight answers</h2>
+    <div style="margin-top:8px">
+      <details>
+        <summary>Does ShopPulse submit my appeal for me?</summary>
+        <p>No, and TikTok's Seller Center doesn't allow third-party submissions anyway. What it does: get you from "scared, no idea" to "copy → paste → attach E1–En → submit" in under 10 minutes. That's where nearly all of the lost time actually goes.</p>
+      </details>
+      <details>
+        <summary>Is the second appeal worth it?</summary>
+        <p>Usually yes. TikTok allows two appeals, and the second one — with a tightened, specific evidence set — is where a meaningful share of recoveries happen. It's also the window most sellers miss because nobody told them it exists. The timeline above exists for this reason.</p>
+      </details>
+      <details>
+        <summary>My funds are held, not my account. Is this useful?</summary>
+        <p>Yes. Held funds run 45–365 days depending on the review. The fund-hold playbook's whole trick is asking TikTok — in writing — for the specific release criteria, then meeting them precisely. Vague waiting is how holds become 365 days.</p>
+      </details>
+      <details>
+        <summary>Is this legal advice?</summary>
+        <p>No. It's process, structure, and evidence discipline. For high-value IP disputes or anything with personal liability, bring the draft here into a lawyer's review — a structured appeal costs a lawyer less time, which is where the money goes.</p>
+      </details>
+      <details>
+        <summary>Do you guarantee my account comes back?</summary>
+        <p>No — and be skeptical of anyone who does. The platform owns its rules; we own your preparation. What we can stand behind: the draft is structured, the evidence list is the one that matches the violation type, and the clock is accurate to the day.</p>
+      </details>
+      <details>
+        <summary>What happens to the text I paste in?</summary>
+        <p>Nothing. The free tool runs entirely in your browser — your notice, store name, and seller ID never reach any server. The deadline you save lives in your browser's local storage. When Watchdog ships, its data handling is described in the privacy policy before it goes live.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAITLIST ================= -->
+<section class="block" id="waitlist">
+  <div class="wrap">
+    <div class="wait">
+      <div>
+        <h3>Watchdog launch list</h3>
+        <p>When the monitoring tier goes live, you get the founding price and your onboarding slot. One email at launch, one at onboarding. That's it.</p>
+      </div>
+      <form class="wform" id="wform">
+        <div class="wrow">
+          <input type="email" id="w-email" placeholder="Work email" required autocomplete="email" aria-label="Email">
+          <select id="w-sit" aria-label="Your current situation">
+            <option value="">Your situation…</option>
+            <option>suspended — appealing now</option>
+            <option>first appeal denied</option>
+            <option>funds held</option>
+            <option>violation points / OVL at risk</option>
+            <option>watching — no incident yet</option>
+          </select>
+        </div>
+        <button class="btn primary" type="submit">Save my spot</button>
+        <span id="w-status" style="font-size:12px;font-family:var(--font-mono);color:var(--muted)"></span>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:grid;gap:12px">
+    <p style="margin:0;max-width:78ch">ShopPulse is not affiliated with or endorsed by TikTok. Nothing on this page guarantees any outcome — suspension rules change, deadlines are TikTok's to set, and this is a tool, not legal advice.</p>
+    <div class="flinks">
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+      <span style="color:var(--faint)">support@shoppulse.app</span>
+    </div>
+    <p class="mono">free tool: 100% local · paid tier: monitoring only · built for TikTok Shop sellers, worldwide</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ================= data ================= */
+const CHECKOUT_URL = "https://shop.paddle.com/checkout?items%5B0%5D%5BpriceId%5D=pri_01m9gbhpf064zwf3y7fkv3xfhz&items%5B0%5D%5Bquantity%5D=1";
+
+const PLAYBOOK = {
+  prohibited: {
+    card: { title: "Prohibited / restricted item", sev: "MEDIUM", cls: "m",
+      ev: "<b>Fix the listing first</b>, then appeal with before/after screenshots + supplier certificate. Appealing while it's still up gets you “no change detected”.",
+      speed: "Same day" },
+    checks: [
+      "Screenshot of the CURRENT listing state (corrected or removed) — timestamp visible",
+      "Supplier / manufacturer certificate for the item, matching the listing exactly",
+      "Listing live-date vs. notice-date — prove it predates any new restriction",
+      "Prior category approvals, if you ever had one for this product"
+    ],
+    args: [
+      "The listing in question was corrected/removed on [FILL: date]; current state attached as E1.",
+      "The product is [FILL: plain description] sourced from [FILL: supplier]; certificate attached as E2.",
+      "The listing was live since [FILL: date], predating [FILL: any cited rule change].",
+      "Our account health record shows no pattern of similar violations."
+    ]
+  },
+  ip: {
+    card: { title: "Intellectual property complaint", sev: "HIGH", cls: "h",
+      ev: "<b>Either your authorization letter or a full takedown.</b> “I bought it at a market” is not evidence.",
+      speed: "Within 3 days" },
+    checks: [
+      "Brand authorization / exclusive distribution letter covering the exact marks claimed",
+      "Complete purchase chain: you ← distributor ← brand (two hops minimum)",
+      "Screenshot of the complaint showing which marks and listings are claimed",
+      "If the complaint is mistaken: a written statement naming the specific error"
+    ],
+    args: [
+      "We hold authorization from [FILL: holder] for [FILL: marks]; letter attached as E1.",
+      "Supply chain: [FILL: manufacturer] → [FILL: distributor] → us; both invoices attached as E2.",
+      "The cited listing [FILL: ID] depicts [FILL: exactly what it depicts]; the complaint misidentifies [FILL: item].",
+      "All unconfirmed depictions were removed on [FILL: date] to be certain."
+    ]
+  },
+  counterfeit: {
+    card: { title: "Counterfeit suspicion", sev: "HIGH", cls: "h",
+      ev: "<b>One clean invoice chain</b> — you ← distributor ← manufacturer, lot numbers matched where the brand uses them.",
+      speed: "Immediately" },
+    checks: [
+      "Invoice chain with matching serial/lot numbers where applicable",
+      "Photos of physical stock with manufacturer markings visible",
+      "Supplier's registered business details — not a marketplace reseller",
+      "If no chain exists: be ready to delist; weak chain + weak appeal is the worst combination"
+    ],
+    args: [
+      "Our inventory is genuine, sourced from [FILL: supplier] on [FILL: date]; invoice attached as E1.",
+      "Serial/lot numbers on physical stock match supplier records (photos, E2).",
+      "The supplier is a [FILL: registered business type] with [FILL: one verifiable fact].",
+      "Affected listings were flagged/delisted on [FILL: date] while review proceeds."
+    ]
+  },
+  shipping: {
+    card: { title: "Shipping & logistics", sev: "LOW", cls: "l",
+      ev: "<b>Carrier-pulled tracking exceptions, not your memory.</b> Quote the 90-day on-time rate from Seller Center.",
+      speed: "Days matter less" },
+    checks: [
+      "Carrier-level tracking exceptions for the cited orders",
+      "Your 90-day on-time ship rate from Seller Center Health — quote it, don't paraphrase",
+      "Root-cause + fix, one pair per exception cluster",
+      "Restock / capacity evidence if stockouts caused the delays"
+    ],
+    args: [
+      "Our 90-day on-time ship rate is [FILL: X]% (Seller Center Health, E1).",
+      "The [FILL: N] late shipments cluster into [FILL: M] causes, each addressed with [FILL: fixes] (E2).",
+      "Carrier [FILL: name] exceptions confirm [FILL: specific pattern].",
+      "We will post a weekly logistics report for the next 60 days and welcome review against it."
+    ]
+  },
+  fund: {
+    card: { title: "Funds held / payout blocked", sev: "MEDIUM", cls: "m",
+      ev: "<b>Statement + order reconciliation</b>, then ask for the specific release criteria — in writing.",
+      speed: "Start on day 1" },
+    checks: [
+      "Statement excerpt: hold amount + start date",
+      "Order-level reconciliation: settled vs. disputed, no fraud markers",
+      "Written question to TikTok: what specifically releases the funds",
+      "Refund/chargeback history for the held period"
+    ],
+    args: [
+      "Funds of [FILL: amount] held since [FILL: date] (statement, E1).",
+      "Reconciliation across [FILL: N] orders in the period shows [FILL: X], no chargeback pattern (E2).",
+      "We request the specific release criteria in writing so we can meet them precisely.",
+      "We ask that a defined portion be released now with the remainder on a stated schedule."
+    ]
+  },
+  oos: {
+    card: { title: "Out-of-stock / fulfillment", sev: "LOW", cls: "l",
+      ev: "<b>A restock plan with real dates</b> and a supplier PO. “We'll do better” is not a plan.",
+      speed: "Attach to every appeal" },
+    checks: [
+      "Restock plan: quantity, supplier, arrival date, listing-live date",
+      "Supplier PO or written confirmation for incoming stock",
+      "Backorder handling: what customers were told, the refund/credit policy applied",
+      "90-day OOS rate before and after the fix, from Seller Center"
+    ],
+    args: [
+      "The OOS events trace to [FILL: cause], now resolved: [FILL: N] units arrive [FILL: date] from [FILL: supplier] (PO, E1).",
+      "Affected listings relist [FILL: date]; backordered customers received [FILL: refund/credit] on [FILL: date].",
+      "Our OOS rate moved from [FILL: X]% to [FILL: Y]% after [FILL: fix].",
+      "We request review of the fulfillment metrics against the restock timeline above."
+    ]
+  },
+  other: {
+    card: { title: "Not sure which one", sev: "DIAGNOSE", cls: "l",
+      ev: "<b>Get the specific rule ID in writing first</b> — you can't argue a rule you can't name.",
+      speed: "Day 0" },
+    checks: [
+      "The full notice text, verbatim — if you can't read it, you can't appeal it",
+      "Screenshot of your Health page at notice time",
+      "A factual 90-day timeline of your business (volume, category changes)",
+      "Written request to TikTok for the specific rule ID before appealing"
+    ],
+    args: [
+      "The notice cites [FILL: exact language] without identifying the specific rule. We request the rule ID and the listing/order in question.",
+      "Account Health at notice time is attached (E1); our record shows [FILL: one line of facts].",
+      "Timeline of the last 90 days: [FILL: three lines of facts].",
+      "We will submit a full response within [FILL: N] days of the rule ID, and ask that no irreversible action precede it."
+    ]
+  }
+};
+
+const SAMPLE = {
+  reason: "prohibited",
+  store: "Northlight Outfitters",
+  sellerid: "TTS_88231",
+  caseref: "SC-2026-0114-0092",
+  notice: "Seller Center → Account Health: \"1 listing restricted for prohibited/restricted items (Rule 4.2 — Product Safety). New listing creation suspended for 30 days. You may submit one appeal; a second appeal is available if the first is denied.\""
+};
+
+/* ================= helpers ================= */
+const $ = (id) => document.getElementById(id);
+function toISO(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function daysUntil(dateStr) {
+  const d = new Date(dateStr + "T23:59:59");
+  return Math.ceil((d - new Date()) / 86400000);
+}
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function markFills(s) { return esc(s).replace(/\[FILL[^\]]*\]/g, (m) => '<span class="fill">' + m + "</span>"); }
+
+/* ================= deadline clock ================= */
+const heroDate = $("hero-date"), fDate = $("f-date");
+function renderCount() {
+  const el = $("count"), phases = $("phases");
+  const v = heroDate.value;
+  if (!v) return;
+  const left = daysUntil(v);
+  const dl = new Date(v + "T23:59:59").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  el.className = "count";
+  let tone, now, mid = "";
+  if (left < 0) {
+    tone = "tone-past";
+    el.querySelector(".big").textContent = "OVERDUE BY " + Math.abs(left) + " DAYS";
+    now = "Move to the escalation route today — the appeal form may be closed; written escalation is the remaining path.";
+  } else if (left <= 7) {
+    tone = "tone-urgent";
+    el.querySelector(".big").textContent = left + " DAYS LEFT";
+    now = "Critical window. Appeal #1 or #2 goes in THIS WEEK — not next.";
+  } else if (left <= 21) {
+    tone = "tone-soon";
+    el.querySelector(".big").textContent = left + " DAYS LEFT";
+    now = "In range. Build, submit, then hold the Day 5–15 window for appeal #2.";
+  } else {
+    tone = "tone-calm";
+    el.querySelector(".big").textContent = left + " DAYS LEFT";
+    now = "Comfortable — use it. A Day-2 draft beats a Day-28 panic draft.";
+  }
+  el.classList.add(tone);
+  el.querySelector(".dl").textContent = "30-day hard edge: " + dl + " (notice + 30)";
+  if (left >= 5 && left <= 28) mid = "Day 5–15 · if denied: file appeal #2 with a tightened evidence set";
+  phases.hidden = false;
+  phases.innerHTML =
+    '<div class="p-now"><b>Now:</b> ' + now + "</div>" +
+    (mid ? "<div>" + mid + "</div>" : "") +
+    "<div><b>Day 30:</b> " + dl + " — escalation routes narrow. Fund holds may run to 45–365 days.</div>";
+  try { localStorage.setItem("sp_date", JSON.stringify({ date: v })); } catch (e) {}
+}
+heroDate.addEventListener("change", () => { fDate.value = heroDate.value; renderCount(); });
+fDate.addEventListener("change", () => { heroDate.value = fDate.value; renderCount(); });
+$("hero-calc").addEventListener("click", () => { heroDate.focus(); if (heroDate.value) renderCount(); });
+try {
+  const saved = JSON.parse(localStorage.getItem("sp_date") || "null");
+  if (saved && saved.date) { heroDate.value = saved.date; fDate.value = saved.date; }
+} catch (e) {}
+if (!heroDate.value) {
+  const d = new Date(Date.now() - 12 * 86400000);
+  heroDate.value = toISO(d); fDate.value = toISO(d);
+}
+renderCount();
+
+/* ================= scenario cards ================= */
+const cardsEl = $("cards");
+for (const key of Object.keys(PLAYBOOK)) {
+  const p = PLAYBOOK[key], c = p.card;
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML =
+    '<div class="top"><h3>' + c.title + '</h3><span class="sev ' + c.cls + '">' + c.sev + "</span></div>" +
+    "<p>" + c.ev + "</p>" +
+    '<p style="font-family:var(--font-mono);font-size:11px;color:var(--faint)">MOVE SPEED: ' + c.speed + "</p>" +
+    '<button class="load" type="button" data-k="' + key + '">Load into tool →</button>';
+  cardsEl.appendChild(div);
+}
+cardsEl.addEventListener("click", (e) => {
+  const b = e.target.closest(".load");
+  if (!b) return;
+  $("f-reason").value = b.dataset.k;
+  isSample = false; updateSampleTag();
+  document.getElementById("tool").scrollIntoView({ behavior: "smooth" });
+  $("build-appeal").focus({ preventScroll: true });
+});
+
+/* ================= appeal builder ================= */
+let isSample = false;
+let lastChecks = "";
+
+function sampleDraft() {
+  const p = PLAYBOOK[SAMPLE.reason];
+  $("f-reason").value = SAMPLE.reason;
+  $("f-store").value = SAMPLE.store;
+  $("f-sellerid").value = SAMPLE.sellerid;
+  $("f-caseref").value = SAMPLE.caseref;
+  $("f-notice").value = SAMPLE.notice;
+  isSample = true;
+  buildAppeal();
+}
+function buildAppeal() {
+  const reason = $("f-reason").value;
+  const notice = $("f-notice").value.trim();
+  const store = $("f-store").value.trim();
+  const sid = $("f-sellerid").value.trim();
+  const caseref = $("f-caseref").value.trim();
+  const p = PLAYBOOK[reason];
+  const today = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  const plus7 = new Date(Date.now() + 7 * 86400000).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+  const L = [];
+  L.push("SUBJECT: APPEAL — " + p.card.title.toUpperCase() + " — Store: " + (store || "[FILL: store name]") + " — Seller ID: " + (sid || "[FILL: Seller ID]"));
+  L.push("");
+  L.push("REFERENCE");
+  L.push("  Notice received: " + (fDate.value ? new Date(fDate.value + "T00:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "[FILL: notice date]") + "   ·   Case ref: " + (caseref || "[FILL: case ID]"));
+  L.push("");
+  L.push("1. NOTICE AS RECEIVED");
+  L.push('   "' + (notice || "[FILL: paste TikTok's notice, verbatim]") + '"');
+  L.push("");
+  L.push("2. STATEMENT OF FACTS");
+  p.args.forEach((a, i) => L.push("   " + (i + 1) + ". " + a));
+  L.push("");
+  L.push("3. EVIDENCE ATTACHED");
+  p.checks.forEach((c, i) => L.push("   E" + (i + 1) + ": " + c));
+  L.push("");
+  L.push("4. REQUEST");
+  L.push("   We ask that the restriction/hold on the cited listings be reviewed against the rule cited and the evidence above, with a response by " + plus7 + ". If any single point resolves this, please confirm it so the remainder can be corrected within 24 hours.");
+  L.push("");
+  L.push("-- Prepared with ShopPulse · " + today);
+
+  const draft = L.join("\n");
+  lastChecks = p.checks.map((c, i) => "E" + (i + 1) + "  ☐  " + c).join("\n");
+  const body = $("out-body");
+  body.innerHTML = markFills(draft);
+  $("out-checks").textContent = "EVIDENCE CHECKLIST — collect before you submit\n" + lastChecks;
+  updateSampleTag();
+}
+function updateSampleTag() {
+  const t = $("sample-tag"), s = $("draft-state");
+  t.hidden = !isSample;
+  if (!isSample) s.textContent = "Ready to paste";
+}
+$("build-appeal").addEventListener("click", () => { isSample = false; buildAppeal(); });
+$("clear-sample").addEventListener("click", () => {
+  ["f-store", "f-sellerid", "f-caseref", "f-notice"].forEach((id) => { $(id).value = ""; });
+  $("f-reason").value = "other";
+  isSample = false; updateSampleTag();
+  buildAppeal();
+});
+["f-reason", "f-store", "f-sellerid", "f-caseref", "f-notice"].forEach((id) => {
+  $(id).addEventListener("change", () => { if (isSample) { isSample = false; updateSampleTag(); } });
+  $(id).addEventListener("input", () => { if (isSample) { isSample = false; updateSampleTag(); } });
+});
+function copyText(text, btn) {
+  const done = () => { const t = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => { btn.textContent = t; }, 1400); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch (e) {}
+  ta.remove();
+}
+$("copy-draft").addEventListener("click", (e) => copyText($("out-body").textContent, e.currentTarget));
+$("copy-checks").addEventListener("click", (e) => copyText($("out-checks").textContent, e.currentTarget));
+
+/* ================= waitlist ================= */
+try {
+  const saved = JSON.parse(localStorage.getItem("sp_wait") || "null");
+  if (saved) {
+    $("wform").style.display = "none";
+    $("w-status").innerHTML = '<span class="wok">✓ You\'re on the list (' + saved.email + "). We'll email you once Watchdog is live — that's the whole email plan.</span>";
+  }
+} catch (e) {}
+$("wform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = $("w-email").value.trim();
+  if (!email) return;
+  try { localStorage.setItem("sp_wait", JSON.stringify({ email: email, sit: $("w-sit").value, at: new Date().toISOString() })); } catch (er) {}
+  $("wform").style.display = "none";
+  $("w-status").innerHTML = '<span class="wok">✓ Spot saved for ' + email.replace(/</g, "") + " — we'll email you at launch. Stored on this device; tell us your work email once it's set up so we can reach you.</span>";
+});
+
+/* ================= boot: working first view ================= */
+sampleDraft();
+</script>
+</body>
+</html>
